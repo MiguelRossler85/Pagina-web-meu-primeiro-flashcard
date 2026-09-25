@@ -1,0 +1,184 @@
+/* Configurações Globais / Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #fff;
+    padding: 20px 40px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.container-header {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cabecalho h1 {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
+.cabecalho nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: opacity 0.3s;
+}
+
+.cabecalho nav a:hover {
+    opacity: 0.7;
+}
+
+/* Conteúdo Principal */
+.conteudo-principal {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.secao-intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.secao-intro h2 {
+    font-size: 2rem;
+    color: #1e3c72;
+    margin-bottom: 8px;
+}
+
+.secao-intro p {
+    color: #666;
+    font-size: 1.05rem;
+}
+
+/* Estrutura do Cartão e Efeito 3D (Flip Card) */
+.container-cartoes {
+    display: flex;
+    justify-content: center;
+    perspective: 1000px; /* Cria a profundidade 3D */
+}
+
+.cartao {
+    width: 320px;
+    height: 420px;
+    cursor: pointer;
+}
+
+.cartao-interno {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-radius: 16px;
+}
+
+/* Faz o cartão virar ao passar o mouse */
+.cartao:hover .cartao-interno {
+    transform: rotateY(180deg);
+}
+
+/* Estilização comum para a frente e o verso */
+.cartao-frente, .cartao-verso {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Verso do Cartão invertido para o giro 3D */
+.cartao-verso {
+    transform: rotateY(180deg);
+    background-color: #1e3c72;
+    color: #fff;
+}
+
+/* Imagens do Cartão */
+.cartao-imagem {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+/* Textos dentro do Cartão */
+.cartao-texto {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.cartao-frente .cartao-texto h3 {
+    color: #2a5298;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.cartao-frente .cartao-texto p {
+    color: #444;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.dica {
+    font-size: 0.8rem;
+    color: #888;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cartao-verso .cartao-texto h3 {
+    color: #ffcc00;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.cartao-verso .cartao-texto p {
+    color: #f0f4f8;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Rodapé */
+.rodape {
+    background-color: #111;
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+.rodape strong {
+    color: #fff;
+}
