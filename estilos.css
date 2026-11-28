@@ -1,3 +1,37 @@
+/* Variáveis de Cores (Tema Claro Padrão) */
+:root {
+    --bg-pagina: #eef4fa;
+    --bg-card: #ffffff;
+    --bg-bloco-suave: #f8fbff;
+    --bg-quote: #f0f6fc;
+    --borda-card: #dce7f3;
+    --texto-principal: #243447;
+    --texto-titulo: #133563;
+    --texto-secundario: #4a5b6e;
+    --texto-dica: #1d4ed8;
+    --sombra-card: rgba(19, 53, 99, 0.08);
+    --badge-historia-bg: #fff6db;
+    --badge-historia-txt: #855800;
+    --foco-outline: #ffd166;
+}
+
+/* Variáveis do Modo Escuro (Alto Contraste) */
+body.modo-escuro {
+    --bg-pagina: #090e17;
+    --bg-card: #121a29;
+    --bg-bloco-suave: #192438;
+    --bg-quote: #182338;
+    --borda-card: #2d3e5c;
+    --texto-principal: #f1f5f9;
+    --texto-titulo: #7dd3fc;
+    --texto-secundario: #cbd5e1;
+    --texto-dica: #fde047;
+    --sombra-card: rgba(0, 0, 0, 0.55);
+    --badge-historia-bg: #3b2f0b;
+    --badge-historia-txt: #fde047;
+    --foco-outline: #38bdf8;
+}
+
 /* Configurações Globais / Reset */
 * {
     margin: 0;
@@ -7,84 +41,174 @@
 
 html {
     scroll-behavior: smooth;
+    font-size: 100%;
 }
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #eef4fa;
-    color: #243447;
+    background-color: var(--bg-pagina);
+    color: var(--texto-principal);
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    line-height: 1.6;
+    line-height: 1.65;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Destaque visível para navegação por teclado */
+a:focus-visible,
+button:focus-visible,
+.cartao:focus-visible {
+    outline: 3px solid var(--foco-outline);
+    outline-offset: 3px;
+}
+
+/* Link de acessibilidade para pular direto ao conteúdo */
+.pular-conteudo {
+    position: absolute;
+    left: -9999px;
+    top: 10px;
+    background-color: #ffd166;
+    color: #0f294a;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 8px;
+    z-index: 999;
+    text-decoration: none;
+}
+
+.pular-conteudo:focus {
+    left: 16px;
 }
 
 /* Cabeçalho */
 .cabecalho {
-    background: linear-gradient(135deg, #0f294a, #1e4d8c);
+    background: linear-gradient(135deg, #0b1f3a, #194178);
     color: #fff;
-    padding: 18px 40px;
-    box-shadow: 0 4px 12px rgba(15, 41, 74, 0.2);
+    padding: 16px 32px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     position: sticky;
     top: 0;
     z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .container-header {
-    max-width: 1150px;
+    max-width: 1180px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 14px;
 }
 
 .logo-area {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .cabecalho h1 {
-    font-size: 1.7rem;
+    font-size: 1.65rem;
     letter-spacing: 0.5px;
 }
 
 .badge-fisica {
     background-color: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     padding: 4px 10px;
     border-radius: 20px;
     font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.4px;
 }
 
 .cabecalho nav {
     display: flex;
-    gap: 22px;
+    gap: 18px;
+    flex-wrap: wrap;
 }
 
 .cabecalho nav a {
-    color: #e6f0ff;
+    color: #f1f5f9;
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 0.95rem;
-    transition: color 0.25s, transform 0.25s;
+    transition: color 0.2s;
 }
 
 .cabecalho nav a:hover {
     color: #ffd166;
+    text-decoration: underline;
 }
 
-/* Banner Principal (Hero) com Ilustração */
+/* Barra de Acessibilidade */
+.barra-acessibilidade {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.grupo-fonte {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-acess {
+    background: transparent;
+    color: #ffffff;
+    border: none;
+    padding: 6px 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 7px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-acess:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.btn-tema {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #ffd166;
+    color: #0f294a;
+    padding: 8px 13px;
+    border-radius: 10px;
+}
+
+.btn-tema:hover {
+    background-color: #ffe08a;
+}
+
+body.modo-escuro .btn-tema {
+    background-color: #38bdf8;
+    color: #090e17;
+}
+
+body.modo-escuro .btn-tema:hover {
+    background-color: #7dd3fc;
+}
+
+/* Banner Principal (Hero) */
 .hero {
-    background: radial-gradient(circle at 80% 30%, #2b74d1 0%, #163b6d 60%, #0d2547 100%);
+    background: radial-gradient(circle at 80% 30%, #2463b8 0%, #133563 60%, #091b34 100%);
     color: #fff;
     padding: 55px 25px;
     border-bottom: 5px solid #ffd166;
     overflow: hidden;
+}
+
+body.modo-escuro .hero {
+    background: radial-gradient(circle at 80% 30%, #16325c 0%, #0d1b33 65%, #070d19 100%);
+    border-bottom-color: #38bdf8;
 }
 
 .hero-grid {
@@ -114,14 +238,15 @@ body {
 }
 
 .hero h2 {
-    font-size: 2.45rem;
+    font-size: 2.4rem;
     line-height: 1.2;
     margin-bottom: 16px;
+    color: #ffffff;
 }
 
 .hero p {
     font-size: 1.08rem;
-    color: #dce9fa;
+    color: #e2e8f0;
     margin-bottom: 28px;
 }
 
@@ -133,7 +258,7 @@ body {
     text-decoration: none;
     padding: 13px 26px;
     border-radius: 30px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
     transition: transform 0.25s, background-color 0.25s;
 }
 
@@ -152,10 +277,9 @@ body {
     width: 100%;
     max-width: 420px;
     height: auto;
-    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.35));
 }
 
-/* Animação suave do submarino e das bolhas */
 .submarino-flutuante {
     animation: flutuarSub 3.5s ease-in-out infinite;
 }
@@ -200,21 +324,22 @@ body {
 
 .secao-intro h2 {
     font-size: 1.95rem;
-    color: #133563;
+    color: var(--texto-titulo);
     margin-bottom: 8px;
 }
 
 .secao-intro p {
-    color: #5b6d82;
+    color: var(--texto-secundario);
     font-size: 1.05rem;
 }
 
 /* Seção 1: Conceito e Comparação de Forças */
 .card-conceito {
-    background-color: #ffffff;
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-card);
     border-radius: 18px;
     padding: 35px;
-    box-shadow: 0 10px 30px rgba(19, 53, 99, 0.08);
+    box-shadow: 0 10px 30px var(--sombra-card);
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     gap: 35px;
@@ -222,24 +347,28 @@ body {
 }
 
 .conceito-texto blockquote {
-    background-color: #f0f6fc;
-    border-left: 5px solid #2463b8;
+    background-color: var(--bg-quote);
+    border-left: 5px solid #2563eb;
     padding: 20px;
     border-radius: 0 12px 12px 0;
     font-size: 1.03rem;
-    color: #133563;
+    color: var(--texto-titulo);
     margin-bottom: 16px;
 }
 
+body.modo-escuro .conceito-texto blockquote {
+    border-left-color: #38bdf8;
+}
+
 .conceito-texto p {
-    color: #4a5b6e;
-    font-size: 0.96rem;
+    color: var(--texto-secundario);
+    font-size: 0.98rem;
     margin-bottom: 18px;
 }
 
 .diagrama-casos {
-    background-color: #f8fbff;
-    border: 1px solid #dce7f3;
+    background-color: var(--bg-bloco-suave);
+    border: 1px solid var(--borda-card);
     border-radius: 14px;
     padding: 12px;
 }
@@ -250,8 +379,44 @@ body {
     display: block;
 }
 
+.tanque-agua {
+    fill: #e0f2fe;
+    stroke: #7dd3fc;
+    stroke-width: 2;
+}
+
+.linha-superficie {
+    stroke: #0284c7;
+    stroke-width: 2.5;
+}
+
+.legenda-diagrama {
+    fill: #0c4a6e;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.legenda-alerta {
+    fill: #b91c1c;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+body.modo-escuro .tanque-agua {
+    fill: #0f294a;
+    stroke: #38bdf8;
+}
+
+body.modo-escuro .legenda-diagrama {
+    fill: #bae6fd;
+}
+
+body.modo-escuro .legenda-alerta {
+    fill: #fca5a5;
+}
+
 .conceito-comparacao h3 {
-    color: #133563;
+    color: var(--texto-titulo);
     font-size: 1.2rem;
     margin-bottom: 16px;
 }
@@ -267,10 +432,10 @@ body {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    background-color: #f8fbff;
+    background-color: var(--bg-bloco-suave);
     padding: 14px;
     border-radius: 12px;
-    border: 1px solid #e1ecf7;
+    border: 1px solid var(--borda-card);
 }
 
 .indicador {
@@ -286,19 +451,19 @@ body {
     color: #fff;
 }
 
-.indicador.flutua { background-color: #16a34a; }
-.indicador.equilibrio { background-color: #2463b8; }
-.indicador.afunda { background-color: #dc2626; }
+.indicador.flutua { background-color: #15803d; }
+.indicador.equilibrio { background-color: #1d4ed8; }
+.indicador.afunda { background-color: #b91c1c; }
 
 .lista-forcas strong {
-    color: #133563;
+    color: var(--texto-titulo);
     display: block;
     font-size: 0.96rem;
 }
 
 .lista-forcas p {
-    color: #5b6d82;
-    font-size: 0.88rem;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
 }
 
 /* Seção 2: Fórmula */
@@ -307,13 +472,18 @@ body {
     border-radius: 20px;
     padding: 40px 30px;
     color: #fff;
-    box-shadow: 0 12px 28px rgba(19, 53, 99, 0.18);
+    box-shadow: 0 12px 28px var(--sombra-card);
+}
+
+body.modo-escuro .painel-formula {
+    background: #121a29;
+    border: 1px solid var(--borda-card);
 }
 
 .equacao-box {
     text-align: center;
     background-color: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     max-width: 420px;
     margin: 0 auto 32px auto;
     padding: 22px;
@@ -329,8 +499,8 @@ body {
 }
 
 .unidade-si {
-    font-size: 0.88rem;
-    color: #d6e6fa;
+    font-size: 0.9rem;
+    color: #e2e8f0;
 }
 
 .variaveis-grid {
@@ -343,7 +513,7 @@ body {
     background-color: rgba(255, 255, 255, 0.08);
     border-radius: 14px;
     padding: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .variavel-card strong {
@@ -358,12 +528,13 @@ body {
     font-weight: 600;
     font-size: 0.95rem;
     margin-bottom: 8px;
+    color: #ffffff;
 }
 
 .variavel-card p {
-    font-size: 0.86rem;
-    color: #dbe8f8;
-    line-height: 1.45;
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    line-height: 1.5;
 }
 
 /* Seção 3: Estrutura dos Cartões 3D (Flip Cards) */
@@ -375,22 +546,25 @@ body {
 }
 
 .cartao {
-    height: 375px;
+    min-height: 385px;
     cursor: pointer;
+    border-radius: 18px;
 }
 
 .cartao-interno {
     position: relative;
     width: 100%;
     height: 100%;
+    min-height: 385px;
     text-align: center;
     transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
     transform-style: preserve-3d;
-    box-shadow: 0 10px 25px rgba(19, 53, 99, 0.12);
+    box-shadow: 0 10px 25px var(--sombra-card);
     border-radius: 18px;
 }
 
-.cartao:hover .cartao-interno {
+.cartao:hover .cartao-interno,
+.cartao.virado .cartao-interno {
     transform: rotateY(180deg);
 }
 
@@ -406,20 +580,25 @@ body {
 }
 
 .cartao-frente {
-    background-color: #ffffff;
-    border: 1px solid #dce7f3;
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-card);
 }
 
 .cartao-verso {
     transform: rotateY(180deg);
-    background: linear-gradient(145deg, #133563, #2463b8);
+    background: linear-gradient(145deg, #133563, #1e4d8c);
     color: #fff;
     padding: 25px;
     justify-content: center;
+    border: 1px solid #38bdf8;
+}
+
+body.modo-escuro .cartao-verso {
+    background: #16243d;
 }
 
 .cartao-topo-visual {
-    height: 155px;
+    height: 150px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -434,17 +613,17 @@ body {
     height: 92px;
 }
 
-.visual-navio { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
-.visual-submarino { background: linear-gradient(135deg, #0f766e, #14b8a6); }
-.visual-iceberg { background: linear-gradient(135deg, #0369a1, #38bdf8); }
-.visual-balao { background: linear-gradient(135deg, #4338ca, #6366f1); }
+.visual-navio { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
+.visual-submarino { background: linear-gradient(135deg, #0f766e, #0d9488); }
+.visual-iceberg { background: linear-gradient(135deg, #0369a1, #0284c7); }
+.visual-balao { background: linear-gradient(135deg, #4338ca, #4f46e5); }
 
 .tag-tema {
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    background-color: rgba(0, 0, 0, 0.22);
+    background-color: rgba(0, 0, 0, 0.35);
     padding: 3px 10px;
     border-radius: 12px;
 }
@@ -462,20 +641,20 @@ body {
 }
 
 .cartao-frente .cartao-texto h3 {
-    color: #1e4d8c;
+    color: var(--texto-titulo);
     font-size: 1.15rem;
     margin-bottom: 6px;
 }
 
 .cartao-frente .cartao-texto p {
-    color: #3b4c5e;
-    font-size: 0.93rem;
-    line-height: 1.45;
+    color: var(--texto-principal);
+    font-size: 0.94rem;
+    line-height: 1.5;
 }
 
 .dica {
     font-size: 0.78rem;
-    color: #2463b8;
+    color: var(--texto-dica);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -489,18 +668,19 @@ body {
 }
 
 .cartao-verso .cartao-texto p {
-    color: #f0f6fc;
-    font-size: 0.96rem;
-    line-height: 1.5;
+    color: #f8fafc;
+    font-size: 0.97rem;
+    line-height: 1.55;
 }
 
 /* Seção 4: Curiosidade Histórica */
 .box-historia {
-    background-color: #ffffff;
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-card);
     border-radius: 18px;
     padding: 35px 40px;
     border-left: 6px solid #ffd166;
-    box-shadow: 0 10px 25px rgba(19, 53, 99, 0.08);
+    box-shadow: 0 10px 25px var(--sombra-card);
     display: grid;
     grid-template-columns: 1.35fr 0.65fr;
     gap: 30px;
@@ -509,8 +689,8 @@ body {
 
 .historia-badge {
     display: inline-block;
-    background-color: #fff6db;
-    color: #9a6700;
+    background-color: var(--badge-historia-bg);
+    color: var(--badge-historia-txt);
     font-weight: 700;
     font-size: 0.82rem;
     padding: 5px 12px;
@@ -519,13 +699,13 @@ body {
 }
 
 .box-historia h3 {
-    color: #133563;
+    color: var(--texto-titulo);
     font-size: 1.45rem;
     margin-bottom: 12px;
 }
 
 .box-historia p {
-    color: #4a5b6e;
+    color: var(--texto-secundario);
     margin-bottom: 12px;
     font-size: 0.98rem;
 }
@@ -547,20 +727,35 @@ body {
 
 /* Rodapé */
 .rodape {
-    background-color: #0f294a;
-    color: #b8cce4;
+    background-color: #0b1f3a;
+    color: #cbd5e1;
     text-align: center;
     padding: 24px 20px;
     font-size: 0.92rem;
     margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .rodape strong {
     color: #ffd166;
 }
 
+/* Respeitar preferência de movimento reduzido do sistema */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .submarino-flutuante,
+    .bolha,
+    .cartao-interno {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
 /* Responsividade para Tablets e Celulares */
-@media (max-width: 900px) {
+@media (max-width: 960px) {
     .hero-grid {
         grid-template-columns: 1fr;
         text-align: center;
@@ -579,9 +774,9 @@ body {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
     .cabecalho {
-        padding: 15px 20px;
+        padding: 15px 18px;
     }
 
     .hero h2 {

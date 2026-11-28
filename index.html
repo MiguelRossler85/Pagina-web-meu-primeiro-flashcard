@@ -7,18 +7,34 @@
     <title>Confere Aí - Princípio de Arquimedes (Empuxo)</title>
 </head>
 <body>
+    <a href="#conteudo-principal" class="pular-conteudo">Pular para o conteúdo principal</a>
+
     <header class="cabecalho">
         <div class="container-header">
             <div class="logo-area">
                 <h1>Confere Aí</h1>
                 <span class="badge-fisica">Física • Hidrostática</span>
             </div>
-            <nav>
+
+            <nav aria-label="Navegação principal">
                 <a href="#conceito">O Princípio</a>
                 <a href="#formula">Fórmula</a>
                 <a href="#curiosidades">Desafios 3D</a>
                 <a href="#aplicacoes">Aplicações</a>
             </nav>
+
+            <!-- Barra de Acessibilidade -->
+            <div class="barra-acessibilidade" role="region" aria-label="Ferramentas de acessibilidade">
+                <div class="grupo-fonte" role="group" aria-label="Ajustar tamanho da fonte">
+                    <button type="button" id="btn-diminuir-fonte" class="btn-acess" title="Diminuir tamanho da fonte" aria-label="Diminuir tamanho da fonte">A-</button>
+                    <button type="button" id="btn-resetar-fonte" class="btn-acess" title="Tamanho de fonte padrão" aria-label="Restaurar tamanho de fonte padrão">A</button>
+                    <button type="button" id="btn-aumentar-fonte" class="btn-acess" title="Aumentar tamanho da fonte" aria-label="Aumentar tamanho da fonte">A+</button>
+                </div>
+                <button type="button" id="btn-tema" class="btn-acess btn-tema" aria-pressed="false" title="Alternar modo escuro de alto contraste">
+                    <span id="icone-tema" aria-hidden="true">🌙</span>
+                    <span id="texto-tema">Modo Escuro</span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -100,7 +116,7 @@
         </div>
     </section>
 
-    <main class="conteudo-principal">
+    <main id="conteudo-principal" class="conteudo-principal">
         <!-- Seção 1: O Conceito -->
         <section id="conceito" class="secao-bloco">
             <div class="secao-intro">
@@ -119,34 +135,34 @@
                     <div class="diagrama-casos">
                         <svg viewBox="0 0 460 175" class="svg-casos" role="img" aria-label="Diagrama mostrando três blocos: flutuando, em equilíbrio submerso e afundando">
                             <!-- Tanque de água -->
-                            <rect x="10" y="38" width="440" height="125" rx="12" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/>
-                            <line x1="10" y1="44" x2="450" y2="44" stroke="#0284c7" stroke-width="2.5"/>
+                            <rect x="10" y="38" width="440" height="125" rx="12" class="tanque-agua"/>
+                            <line x1="10" y1="44" x2="450" y2="44" class="linha-superficie"/>
 
                             <!-- Caso 1: Flutua (E > P) -->
-                            <rect x="55" y="24" width="54" height="44" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                            <rect x="55" y="24" width="54" height="44" rx="6" fill="#d97706" stroke="#92400e" stroke-width="2"/>
                             <text x="82" y="51" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">d &lt; d_f</text>
                             <line x1="82" y1="22" x2="82" y2="6" stroke="#16a34a" stroke-width="3"/>
                             <polygon points="82,2 77,9 87,9" fill="#16a34a"/>
-                            <line x1="82" y1="70" x2="82" y2="82" stroke="#dc2626" stroke-width="2.5"/>
-                            <polygon points="82,86 78,80 86,80" fill="#dc2626"/>
-                            <text x="82" y="152" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="bold">Flutua (E &gt; P)</text>
+                            <line x1="82" y1="70" x2="82" y2="82" stroke="#ef4444" stroke-width="2.5"/>
+                            <polygon points="82,86 78,80 86,80" fill="#ef4444"/>
+                            <text x="82" y="152" text-anchor="middle" class="legenda-diagrama">Flutua (E &gt; P)</text>
 
                             <!-- Caso 2: Equilíbrio (E = P) -->
                             <rect x="203" y="75" width="54" height="44" rx="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
                             <text x="230" y="101" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">d = d_f</text>
                             <line x1="230" y1="73" x2="230" y2="55" stroke="#16a34a" stroke-width="3"/>
                             <polygon points="230,50 225,57 235,57" fill="#16a34a"/>
-                            <line x1="230" y1="121" x2="230" y2="139" stroke="#dc2626" stroke-width="3"/>
-                            <polygon points="230,144 225,137 235,137" fill="#dc2626"/>
-                            <text x="230" y="156" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="bold">Equilíbrio (E = P)</text>
+                            <line x1="230" y1="121" x2="230" y2="139" stroke="#ef4444" stroke-width="3"/>
+                            <polygon points="230,144 225,137 235,137" fill="#ef4444"/>
+                            <text x="230" y="156" text-anchor="middle" class="legenda-diagrama">Equilíbrio (E = P)</text>
 
                             <!-- Caso 3: Afunda (E < P) -->
                             <rect x="350" y="116" width="54" height="44" rx="6" fill="#475569" stroke="#1e293b" stroke-width="2"/>
                             <text x="377" y="142" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">d &gt; d_f</text>
                             <line x1="377" y1="114" x2="377" y2="100" stroke="#16a34a" stroke-width="2.5"/>
                             <polygon points="377,95 373,102 381,102" fill="#16a34a"/>
-                            <line x1="377" y1="138" x2="377" y2="157" stroke="#dc2626" stroke-width="3"/>
-                            <text x="377" y="84" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">Afunda (E &lt; P)</text>
+                            <line x1="377" y1="138" x2="377" y2="157" stroke="#ef4444" stroke-width="3"/>
+                            <text x="377" y="84" text-anchor="middle" class="legenda-alerta">Afunda (E &lt; P)</text>
                         </svg>
                     </div>
                 </div>
@@ -155,21 +171,21 @@
                     <h3>O duelo de forças: Peso (P) vs. Empuxo (E)</h3>
                     <ul class="lista-forcas">
                         <li>
-                            <span class="indicador flutua">▲</span>
+                            <span class="indicador flutua" aria-hidden="true">▲</span>
                             <div>
                                 <strong>E &gt; P (O corpo sobe e flutua):</strong>
                                 <p>A densidade do corpo é menor que a do fluido (ex.: madeira na água).</p>
                             </div>
                         </li>
                         <li>
-                            <span class="indicador equilibrio">■</span>
+                            <span class="indicador equilibrio" aria-hidden="true">■</span>
                             <div>
                                 <strong>E = P (Equilíbrio submerso):</strong>
                                 <p>O corpo fica parado onde for solto, sem subir nem descer (ex.: peixes controlando a bexiga natatória).</p>
                             </div>
                         </li>
                         <li>
-                            <span class="indicador afunda">▼</span>
+                            <span class="indicador afunda" aria-hidden="true">▼</span>
                             <div>
                                 <strong>E &lt; P (O corpo afunda):</strong>
                                 <p>A densidade do corpo é maior que a do fluido (ex.: uma pedra maciça na água).</p>
@@ -221,25 +237,22 @@
         <!-- Seção 3: Cartões Interativos 3D -->
         <section id="curiosidades" class="secao-bloco">
             <div class="secao-intro">
-                <h2>Desafios de Física: Passe o mouse para conferir</h2>
+                <h2>Desafios de Física: Passe o mouse ou selecione para conferir</h2>
                 <p>Tente responder mentalmente antes de virar cada cartão!</p>
             </div>
 
             <div class="container-cartoes">
                 <!-- Cartão 1: Navio -->
-                <article class="cartao">
+                <article class="cartao" tabindex="0" role="button" aria-label="Desafio 01: Como um navio de aço flutua? Pressione Enter para ver a resposta.">
                     <div class="cartao-interno">
                         <div class="cartao-frente">
                             <div class="cartao-topo-visual visual-navio">
-                                <svg viewBox="0 0 180 95" class="svg-card">
-                                    <!-- Chaminés e Cabine -->
+                                <svg viewBox="0 0 180 95" class="svg-card" aria-hidden="true">
                                     <rect x="65" y="22" width="12" height="16" rx="2" fill="#ef4444"/>
                                     <rect x="85" y="18" width="14" height="20" rx="2" fill="#facc15"/>
                                     <rect x="52" y="34" width="68" height="16" rx="4" fill="#f8fafc"/>
-                                    <!-- Casco do Navio -->
                                     <polygon points="28,50 152,50 136,74 44,74" fill="#1e293b"/>
                                     <polygon points="36,63 144,63 136,74 44,74" fill="#dc2626"/>
-                                    <!-- Ondas -->
                                     <path d="M12 73 Q 35 67, 58 73 T 104 73 T 150 73 T 170 73" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
                                 </svg>
                                 <span class="tag-tema">Engenharia Naval</span>
@@ -247,7 +260,7 @@
                             <div class="cartao-texto">
                                 <h3>Desafio 01</h3>
                                 <p>O aço é quase 8 vezes mais denso que a água. Como um navio gigante de aço consegue flutuar?</p>
-                                <span class="dica">Passe o mouse ➔</span>
+                                <span class="dica">Passe o mouse ou Enter ➔</span>
                             </div>
                         </div>
                         <div class="cartao-verso">
@@ -260,20 +273,17 @@
                 </article>
 
                 <!-- Cartão 2: Submarino -->
-                <article class="cartao">
+                <article class="cartao" tabindex="0" role="button" aria-label="Desafio 02: Como um submarino afunda e sobe? Pressione Enter para ver a resposta.">
                     <div class="cartao-interno">
                         <div class="cartao-frente">
                             <div class="cartao-topo-visual visual-submarino">
-                                <svg viewBox="0 0 180 95" class="svg-card">
-                                    <!-- Periscópio -->
+                                <svg viewBox="0 0 180 95" class="svg-card" aria-hidden="true">
                                     <path d="M90 34 L90 20 L100 20" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
                                     <rect x="76" y="32" width="28" height="13" rx="4" fill="#eab308"/>
-                                    <!-- Corpo -->
                                     <rect x="42" y="42" width="96" height="30" rx="15" fill="#facc15"/>
                                     <circle cx="68" cy="57" r="5" fill="#0f294a"/>
                                     <circle cx="90" cy="57" r="5" fill="#0f294a"/>
                                     <circle cx="112" cy="57" r="5" fill="#0f294a"/>
-                                    <!-- Bolhas -->
                                     <circle cx="32" cy="36" r="3" fill="none" stroke="#ccfbf1" stroke-width="1.5"/>
                                     <circle cx="148" cy="30" r="4" fill="none" stroke="#ccfbf1" stroke-width="1.5"/>
                                 </svg>
@@ -282,7 +292,7 @@
                             <div class="cartao-texto">
                                 <h3>Desafio 02</h3>
                                 <p>Como um submarino consegue afundar e voltar à superfície quando quiser sem mudar de tamanho?</p>
-                                <span class="dica">Passe o mouse ➔</span>
+                                <span class="dica">Passe o mouse ou Enter ➔</span>
                             </div>
                         </div>
                         <div class="cartao-verso">
@@ -295,16 +305,13 @@
                 </article>
 
                 <!-- Cartão 3: Iceberg -->
-                <article class="cartao">
+                <article class="cartao" tabindex="0" role="button" aria-label="Desafio 03: Por que 90% de um iceberg fica submerso? Pressione Enter para ver a resposta.">
                     <div class="cartao-interno">
                         <div class="cartao-frente">
                             <div class="cartao-topo-visual visual-iceberg">
-                                <svg viewBox="0 0 180 95" class="svg-card">
-                                    <!-- Ponta fora d'água (10%) -->
+                                <svg viewBox="0 0 180 95" class="svg-card" aria-hidden="true">
                                     <polygon points="72,34 90,14 112,34" fill="#ffffff"/>
-                                    <!-- Parte submersa gigante (90%) -->
                                     <polygon points="72,34 112,34 128,62 104,84 68,80 54,55" fill="#bae6fd" fill-opacity="0.85"/>
-                                    <!-- Linha da água -->
                                     <line x1="20" y1="34" x2="160" y2="34" stroke="#e0f2fe" stroke-width="2.5" stroke-dasharray="5,3"/>
                                     <text x="136" y="28" fill="#fff" font-size="10" font-weight="bold">10%</text>
                                     <text x="136" y="64" fill="#e0f2fe" font-size="10" font-weight="bold">90%</text>
@@ -314,7 +321,7 @@
                             <div class="cartao-texto">
                                 <h3>Desafio 03</h3>
                                 <p>Por que cerca de 90% de um iceberg fica escondido embaixo d'água e apenas 10% aparece na superfície?</p>
-                                <span class="dica">Passe o mouse ➔</span>
+                                <span class="dica">Passe o mouse ou Enter ➔</span>
                             </div>
                         </div>
                         <div class="cartao-verso">
@@ -327,19 +334,16 @@
                 </article>
 
                 <!-- Cartão 4: Balão de Ar Quente -->
-                <article class="cartao">
+                <article class="cartao" tabindex="0" role="button" aria-label="Desafio 04: O empuxo funciona no ar atmosférico? Pressione Enter para ver a resposta.">
                     <div class="cartao-interno">
                         <div class="cartao-frente">
                             <div class="cartao-topo-visual visual-balao">
-                                <svg viewBox="0 0 180 95" class="svg-card">
-                                    <!-- Envelope do Balão -->
+                                <svg viewBox="0 0 180 95" class="svg-card" aria-hidden="true">
                                     <path d="M90 12 C 62 12, 56 42, 78 62 L 102 62 C 124 42, 118 12, 90 12 Z" fill="#fb7185"/>
                                     <path d="M90 12 C 76 12, 74 42, 84 62 L 96 62 C 106 42, 104 12, 90 12 Z" fill="#fde047"/>
-                                    <!-- Cordas e Cesto -->
                                     <line x1="82" y1="62" x2="84" y2="72" stroke="#e2e8f0" stroke-width="1.5"/>
                                     <line x1="98" y1="62" x2="96" y2="72" stroke="#e2e8f0" stroke-width="1.5"/>
                                     <rect x="81" y="72" width="18" height="11" rx="2" fill="#d97706"/>
-                                    <!-- Setas de empuxo do ar -->
                                     <line x1="44" y1="62" x2="44" y2="32" stroke="#86efac" stroke-width="2.5"/>
                                     <polygon points="44,26 40,33 48,33" fill="#86efac"/>
                                 </svg>
@@ -348,7 +352,7 @@
                             <div class="cartao-texto">
                                 <h3>Desafio 04</h3>
                                 <p>O Princípio de Arquimedes funciona apenas em líquidos ou também acontece no ar atmosférico?</p>
-                                <span class="dica">Passe o mouse ➔</span>
+                                <span class="dica">Passe o mouse ou Enter ➔</span>
                             </div>
                         </div>
                         <div class="cartao-verso">
@@ -375,21 +379,15 @@
                 <!-- Ilustração da Coroa Deslocando Água -->
                 <div class="historia-ilustracao">
                     <svg viewBox="0 0 220 190" class="svg-coroa" role="img" aria-label="Ilustração de uma coroa dourada mergulhada em um recipiente deslocando água">
-                        <!-- Recipiente de vidro -->
                         <rect x="45" y="45" width="115" height="125" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
-                        <!-- Água dentro do recipiente -->
                         <rect x="48" y="75" width="109" height="92" rx="6" fill="#38bdf8" fill-opacity="0.55"/>
-                        <!-- Bico ladrão transbordando água -->
                         <path d="M160 76 L178 76 Q 186 76, 186 92 L186 145" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-                        <!-- Copo coletor -->
                         <rect x="170" y="135" width="32" height="35" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
                         <rect x="172" y="148" width="28" height="20" rx="2" fill="#0284c7" fill-opacity="0.6"/>
-                        <!-- Coroa de Ouro Submersa -->
                         <polygon points="74,132 70,104 88,116 102,98 116,116 134,104 130,132" fill="#facc15" stroke="#ca8a04" stroke-width="2.5" stroke-linejoin="round"/>
                         <circle cx="70" cy="101" r="3" fill="#ef4444"/>
                         <circle cx="102" cy="95" r="3" fill="#ef4444"/>
                         <circle cx="134" cy="101" r="3" fill="#ef4444"/>
-                        <!-- Legenda -->
                         <text x="102" y="155" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="bold">V_deslocado = V_coroa</text>
                     </svg>
                 </div>
@@ -400,5 +398,67 @@
     <footer class="rodape">
         <p>Projeto de Física desenvolvido por <strong>Miguel Rossler</strong> &copy; 2026 — Confere Aí</p>
     </footer>
+
+    <!-- Script de Acessibilidade (Tamanho da Fonte, Modo Escuro e Teclado) -->
+    <script>
+        (function () {
+            const htmlEl = document.documentElement;
+            const btnDiminuir = document.getElementById('btn-diminuir-fonte');
+            const btnResetar = document.getElementById('btn-resetar-fonte');
+            const btnAumentar = document.getElementById('btn-aumentar-fonte');
+            const btnTema = document.getElementById('btn-tema');
+            const iconeTema = document.getElementById('icone-tema');
+            const textoTema = document.getElementById('texto-tema');
+
+            // Controle de tamanho de fonte (em porcentagem: 85% até 130%)
+            let tamanhoFonte = parseInt(localStorage.getItem('confereAi_fonte')) || 100;
+
+            function aplicarFonte(novoTamanho) {
+                tamanhoFonte = Math.min(130, Math.max(85, novoTamanho));
+                htmlEl.style.fontSize = tamanhoFonte + '%';
+                localStorage.setItem('confereAi_fonte', tamanhoFonte);
+            }
+
+            aplicarFonte(tamanhoFonte);
+
+            btnDiminuir.addEventListener('click', () => aplicarFonte(tamanhoFonte - 10));
+            btnResetar.addEventListener('click', () => aplicarFonte(100));
+            btnAumentar.addEventListener('click', () => aplicarFonte(tamanhoFonte + 10));
+
+            // Controle de Modo Escuro (Alto Contraste)
+            function aplicarTema(escuro) {
+                if (escuro) {
+                    document.body.classList.add('modo-escuro');
+                    btnTema.setAttribute('aria-pressed', 'true');
+                    iconeTema.textContent = '☀️';
+                    textoTema.textContent = 'Modo Claro';
+                } else {
+                    document.body.classList.remove('modo-escuro');
+                    btnTema.setAttribute('aria-pressed', 'false');
+                    iconeTema.textContent = '🌙';
+                    textoTema.textContent = 'Modo Escuro';
+                }
+                localStorage.setItem('confereAi_temaEscuro', escuro ? '1' : '0');
+            }
+
+            const temaSalvo = localStorage.getItem('confereAi_temaEscuro') === '1';
+            aplicarTema(temaSalvo);
+
+            btnTema.addEventListener('click', () => {
+                const estaEscuro = document.body.classList.contains('modo-escuro');
+                aplicarTema(!estaEscuro);
+            });
+
+            // Permitir virar os cartões 3D com Enter ou Espaço no teclado
+            document.querySelectorAll('.cartao').forEach((cartao) => {
+                cartao.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        cartao.classList.toggle('virado');
+                    }
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
