@@ -4,51 +4,401 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="estilos.css" />
-    <title>Confere Aí - Curiosidades sobre Pinguins</title>
+    <title>Confere Aí - Princípio de Arquimedes (Empuxo)</title>
 </head>
 <body>
     <header class="cabecalho">
         <div class="container-header">
-            <h1>Confere Aí</h1>
+            <div class="logo-area">
+                <h1>Confere Aí</h1>
+                <span class="badge-fisica">Física • Hidrostática</span>
+            </div>
             <nav>
-                <a href="#">Início</a>
-                <a href="#">Sobre</a>
-                <a href="#">Contato</a>
+                <a href="#conceito">O Princípio</a>
+                <a href="#formula">Fórmula</a>
+                <a href="#curiosidades">Desafios 3D</a>
+                <a href="#aplicacoes">Aplicações</a>
             </nav>
         </div>
     </header>
 
-    <main class="conteudo-principal">
-        <section class="secao-intro">
-            <h2>Descubra a verdade passando o mouse</h2>
-            <p>Passe o cursor sobre o cartão para revelar a resposta curiosa!</p>
-        </section>
+    <section class="hero">
+        <div class="hero-grid">
+            <div class="hero-conteudo">
+                <span class="hero-tag">Hidrostática na Prática</span>
+                <h2>Princípio de Arquimedes e a Força de Empuxo</h2>
+                <p>Entenda por que navios de milhares de toneladas flutuam, como submarinos controlam sua profundidade e o que acontece quando mergulhamos um corpo em um fluido.</p>
+                <a href="#curiosidades" class="btn-principal">Testar nos Cartões 3D ↓</a>
+            </div>
 
-        <div class="container-cartoes">
-            <article class="cartao">
-                <div class="cartao-interno">
-                    <div class="cartao-frente">
-                        <img src="https://static.nationalgeographicbrasil.com/files/styles/image_3200/public/mm1012723121410486.jpg?w=1900&h=2849" alt="Pinguim" class="cartao-imagem">
-                        <div class="cartao-texto">
-                            <h3>Curiosidade</h3>
-                            <p>Pinguins conseguem voar como pássaros?</p>
-                            <span class="dica">Passe o mouse ➔</span>
-                        </div>
-                    </div>
-                    <div class="cartao-verso">
-                        <img src="https://static.nationalgeographicbrasil.com/files/styles/image_3200/public/mm1012723121410486.jpg?w=1900&h=2849" alt="Pinguim nadando" class="cartao-imagem">
-                        <div class="cartao-texto">
-                            <h3>A Verdade!</h3>
-                            <p>Pinguins não voam no ar, mas são excelentes e velozes nadadores embaixo d'água!</p>
-                        </div>
+            <!-- Ilustração Vetorial do Empuxo no Topo -->
+            <div class="hero-ilustracao">
+                <svg viewBox="0 0 420 310" class="svg-hero" role="img" aria-label="Ilustração de um submarino submerso com vetores de Empuxo para cima e Peso para baixo">
+                    <defs>
+                        <linearGradient id="aguaGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="#0c2444" stop-opacity="0.75"/>
+                        </linearGradient>
+                        <linearGradient id="subGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fde047"/>
+                            <stop offset="100%" stop-color="#eab308"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Fundo de água -->
+                    <rect x="15" y="45" width="390" height="250" rx="22" fill="url(#aguaGrad)" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+
+                    <!-- Superfície com ondas -->
+                    <path d="M15 65 Q 65 50, 115 65 T 215 65 T 315 65 T 405 65" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M15 76 Q 65 64, 115 76 T 215 76 T 315 76 T 405 76" fill="none" stroke="#bae6fd" stroke-width="1.5" stroke-opacity="0.5"/>
+
+                    <!-- Bolhas de ar -->
+                    <circle cx="95" cy="145" r="5" fill="none" stroke="#bae6fd" stroke-width="1.8" class="bolha b1"/>
+                    <circle cx="85" cy="115" r="3.5" fill="none" stroke="#bae6fd" stroke-width="1.5" class="bolha b2"/>
+                    <circle cx="325" cy="135" r="6" fill="none" stroke="#bae6fd" stroke-width="1.8" class="bolha b3"/>
+                    <circle cx="338" cy="105" r="4" fill="none" stroke="#bae6fd" stroke-width="1.5" class="bolha b1"/>
+
+                    <!-- Grupo do Submarino Flutuando -->
+                    <g class="submarino-flutuante">
+                        <!-- Periscópio e Torre -->
+                        <path d="M205 126 L205 106 L220 106" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="180" y="124" width="48" height="24" rx="8" fill="#ca8a04"/>
+                        <!-- Hélice traseira -->
+                        <rect x="108" y="162" width="12" height="16" rx="3" fill="#ca8a04"/>
+                        <ellipse cx="105" cy="156" rx="4" ry="11" fill="#fef08a"/>
+                        <ellipse cx="105" cy="184" rx="4" ry="11" fill="#fef08a"/>
+                        <!-- Corpo principal -->
+                        <rect x="118" y="142" width="184" height="56" rx="28" fill="url(#subGrad)" stroke="#fef9c3" stroke-width="2"/>
+                        <!-- Faixa central -->
+                        <line x1="122" y1="170" x2="298" y2="170" stroke="#a16207" stroke-width="2.5" stroke-opacity="0.45"/>
+                        <!-- Vigias (janelas) -->
+                        <circle cx="165" cy="166" r="9" fill="#0f294a" stroke="#fef08a" stroke-width="2.5"/>
+                        <circle cx="210" cy="166" r="9" fill="#0f294a" stroke="#fef08a" stroke-width="2.5"/>
+                        <circle cx="255" cy="166" r="9" fill="#0f294a" stroke="#fef08a" stroke-width="2.5"/>
+                        <circle cx="163" cy="164" r="2.5" fill="#7dd3fc"/>
+                        <circle cx="208" cy="164" r="2.5" fill="#7dd3fc"/>
+                        <circle cx="253" cy="164" r="2.5" fill="#7dd3fc"/>
+                    </g>
+
+                    <!-- Seta Vetor EMPUXO (Para cima - Verde) -->
+                    <g>
+                        <line x1="210" y1="138" x2="210" y2="82" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/>
+                        <polygon points="210,68 199,87 221,87" fill="#4ade80"/>
+                        <rect x="228" y="72" width="112" height="26" rx="8" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>
+                        <text x="284" y="89" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="bold" font-family="Segoe UI, sans-serif">Empuxo (E)</text>
+                    </g>
+
+                    <!-- Seta Vetor PESO (Para baixo - Vermelho/Coral) -->
+                    <g>
+                        <line x1="210" y1="202" x2="210" y2="258" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/>
+                        <polygon points="210,272 199,253 221,253" fill="#fb7185"/>
+                        <rect x="228" y="242" width="102" height="26" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
+                        <text x="279" y="259" text-anchor="middle" fill="#fda4af" font-size="13" font-weight="bold" font-family="Segoe UI, sans-serif">Peso (P)</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <main class="conteudo-principal">
+        <!-- Seção 1: O Conceito -->
+        <section id="conceito" class="secao-bloco">
+            <div class="secao-intro">
+                <h2>O que diz o Princípio de Arquimedes?</h2>
+                <p>Descoberto pelo matemático grego Arquimedes de Siracusa no século III a.C.</p>
+            </div>
+
+            <div class="card-conceito">
+                <div class="conceito-texto">
+                    <blockquote>
+                        "Todo corpo total ou parcialmente imerso em um fluido em equilíbrio recebe uma força vertical, de baixo para cima, chamada <strong>Empuxo</strong>, cuja intensidade é igual ao peso do volume de fluido deslocado pelo corpo."
+                    </blockquote>
+                    <p>Na prática, sempre que você entra em uma piscina ou coloca um objeto na água, o fluido "empurra" esse objeto para cima. É por isso que tudo parece mais leve dentro d'água!</p>
+
+                    <!-- Diagrama Visual dos 3 Casos -->
+                    <div class="diagrama-casos">
+                        <svg viewBox="0 0 460 175" class="svg-casos" role="img" aria-label="Diagrama mostrando três blocos: flutuando, em equilíbrio submerso e afundando">
+                            <!-- Tanque de água -->
+                            <rect x="10" y="38" width="440" height="125" rx="12" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/>
+                            <line x1="10" y1="44" x2="450" y2="44" stroke="#0284c7" stroke-width="2.5"/>
+
+                            <!-- Caso 1: Flutua (E > P) -->
+                            <rect x="55" y="24" width="54" height="44" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                            <text x="82" y="51" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">d &lt; d_f</text>
+                            <line x1="82" y1="22" x2="82" y2="6" stroke="#16a34a" stroke-width="3"/>
+                            <polygon points="82,2 77,9 87,9" fill="#16a34a"/>
+                            <line x1="82" y1="70" x2="82" y2="82" stroke="#dc2626" stroke-width="2.5"/>
+                            <polygon points="82,86 78,80 86,80" fill="#dc2626"/>
+                            <text x="82" y="152" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="bold">Flutua (E &gt; P)</text>
+
+                            <!-- Caso 2: Equilíbrio (E = P) -->
+                            <rect x="203" y="75" width="54" height="44" rx="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+                            <text x="230" y="101" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">d = d_f</text>
+                            <line x1="230" y1="73" x2="230" y2="55" stroke="#16a34a" stroke-width="3"/>
+                            <polygon points="230,50 225,57 235,57" fill="#16a34a"/>
+                            <line x1="230" y1="121" x2="230" y2="139" stroke="#dc2626" stroke-width="3"/>
+                            <polygon points="230,144 225,137 235,137" fill="#dc2626"/>
+                            <text x="230" y="156" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="bold">Equilíbrio (E = P)</text>
+
+                            <!-- Caso 3: Afunda (E < P) -->
+                            <rect x="350" y="116" width="54" height="44" rx="6" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+                            <text x="377" y="142" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">d &gt; d_f</text>
+                            <line x1="377" y1="114" x2="377" y2="100" stroke="#16a34a" stroke-width="2.5"/>
+                            <polygon points="377,95 373,102 381,102" fill="#16a34a"/>
+                            <line x1="377" y1="138" x2="377" y2="157" stroke="#dc2626" stroke-width="3"/>
+                            <text x="377" y="84" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">Afunda (E &lt; P)</text>
+                        </svg>
                     </div>
                 </div>
-            </article>
-        </div>
+
+                <div class="conceito-comparacao">
+                    <h3>O duelo de forças: Peso (P) vs. Empuxo (E)</h3>
+                    <ul class="lista-forcas">
+                        <li>
+                            <span class="indicador flutua">▲</span>
+                            <div>
+                                <strong>E &gt; P (O corpo sobe e flutua):</strong>
+                                <p>A densidade do corpo é menor que a do fluido (ex.: madeira na água).</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="indicador equilibrio">■</span>
+                            <div>
+                                <strong>E = P (Equilíbrio submerso):</strong>
+                                <p>O corpo fica parado onde for solto, sem subir nem descer (ex.: peixes controlando a bexiga natatória).</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="indicador afunda">▼</span>
+                            <div>
+                                <strong>E &lt; P (O corpo afunda):</strong>
+                                <p>A densidade do corpo é maior que a do fluido (ex.: uma pedra maciça na água).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 2: Fórmula -->
+        <section id="formula" class="secao-bloco">
+            <div class="secao-intro">
+                <h2>Como calcular o Empuxo?</h2>
+                <p>A força de empuxo depende apenas do fluido, do volume submerso e da gravidade.</p>
+            </div>
+
+            <div class="painel-formula">
+                <div class="equacao-box">
+                    <span class="equacao">E = d<sub>f</sub> · V<sub>sub</sub> · g</span>
+                    <span class="unidade-si">Unidade no SI: Newton (N)</span>
+                </div>
+
+                <div class="variaveis-grid">
+                    <div class="variavel-card">
+                        <strong>E</strong>
+                        <span>Empuxo (N)</span>
+                        <p>Força vertical apontada para cima exercida pelo fluido.</p>
+                    </div>
+                    <div class="variavel-card">
+                        <strong>d<sub>f</sub></strong>
+                        <span>Densidade do fluido (kg/m³)</span>
+                        <p>Não é a densidade do objeto, mas sim a do líquido ou gás (ex.: água = 1000 kg/m³).</p>
+                    </div>
+                    <div class="variavel-card">
+                        <strong>V<sub>sub</sub></strong>
+                        <span>Volume submerso (m³)</span>
+                        <p>Volume da parte do corpo que está mergulhada (igual ao volume de fluido deslocado).</p>
+                    </div>
+                    <div class="variavel-card">
+                        <strong>g</strong>
+                        <span>Gravidade (m/s²)</span>
+                        <p>Aceleração gravitacional local (na Terra, aproximadamente 9,8 m/s² ou 10 m/s²).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 3: Cartões Interativos 3D -->
+        <section id="curiosidades" class="secao-bloco">
+            <div class="secao-intro">
+                <h2>Desafios de Física: Passe o mouse para conferir</h2>
+                <p>Tente responder mentalmente antes de virar cada cartão!</p>
+            </div>
+
+            <div class="container-cartoes">
+                <!-- Cartão 1: Navio -->
+                <article class="cartao">
+                    <div class="cartao-interno">
+                        <div class="cartao-frente">
+                            <div class="cartao-topo-visual visual-navio">
+                                <svg viewBox="0 0 180 95" class="svg-card">
+                                    <!-- Chaminés e Cabine -->
+                                    <rect x="65" y="22" width="12" height="16" rx="2" fill="#ef4444"/>
+                                    <rect x="85" y="18" width="14" height="20" rx="2" fill="#facc15"/>
+                                    <rect x="52" y="34" width="68" height="16" rx="4" fill="#f8fafc"/>
+                                    <!-- Casco do Navio -->
+                                    <polygon points="28,50 152,50 136,74 44,74" fill="#1e293b"/>
+                                    <polygon points="36,63 144,63 136,74 44,74" fill="#dc2626"/>
+                                    <!-- Ondas -->
+                                    <path d="M12 73 Q 35 67, 58 73 T 104 73 T 150 73 T 170 73" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                                <span class="tag-tema">Engenharia Naval</span>
+                            </div>
+                            <div class="cartao-texto">
+                                <h3>Desafio 01</h3>
+                                <p>O aço é quase 8 vezes mais denso que a água. Como um navio gigante de aço consegue flutuar?</p>
+                                <span class="dica">Passe o mouse ➔</span>
+                            </div>
+                        </div>
+                        <div class="cartao-verso">
+                            <div class="cartao-texto">
+                                <h3>A Verdade!</h3>
+                                <p>O casco do navio é <strong>oco e cheio de ar</strong>. Isso aumenta muito o volume deslocado de água sem aumentar tanto a massa, fazendo a <strong>densidade média</strong> do navio ficar menor que a da água!</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Cartão 2: Submarino -->
+                <article class="cartao">
+                    <div class="cartao-interno">
+                        <div class="cartao-frente">
+                            <div class="cartao-topo-visual visual-submarino">
+                                <svg viewBox="0 0 180 95" class="svg-card">
+                                    <!-- Periscópio -->
+                                    <path d="M90 34 L90 20 L100 20" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+                                    <rect x="76" y="32" width="28" height="13" rx="4" fill="#eab308"/>
+                                    <!-- Corpo -->
+                                    <rect x="42" y="42" width="96" height="30" rx="15" fill="#facc15"/>
+                                    <circle cx="68" cy="57" r="5" fill="#0f294a"/>
+                                    <circle cx="90" cy="57" r="5" fill="#0f294a"/>
+                                    <circle cx="112" cy="57" r="5" fill="#0f294a"/>
+                                    <!-- Bolhas -->
+                                    <circle cx="32" cy="36" r="3" fill="none" stroke="#ccfbf1" stroke-width="1.5"/>
+                                    <circle cx="148" cy="30" r="4" fill="none" stroke="#ccfbf1" stroke-width="1.5"/>
+                                </svg>
+                                <span class="tag-tema">Controle de Profundidade</span>
+                            </div>
+                            <div class="cartao-texto">
+                                <h3>Desafio 02</h3>
+                                <p>Como um submarino consegue afundar e voltar à superfície quando quiser sem mudar de tamanho?</p>
+                                <span class="dica">Passe o mouse ➔</span>
+                            </div>
+                        </div>
+                        <div class="cartao-verso">
+                            <div class="cartao-texto">
+                                <h3>Tanques de Lastro!</h3>
+                                <p>Ele altera seu <strong>próprio peso</strong>! Para afundar, enche seus tanques internos com água do mar (aumentando o Peso). Para subir, injeta ar comprimido, expulsando a água.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Cartão 3: Iceberg -->
+                <article class="cartao">
+                    <div class="cartao-interno">
+                        <div class="cartao-frente">
+                            <div class="cartao-topo-visual visual-iceberg">
+                                <svg viewBox="0 0 180 95" class="svg-card">
+                                    <!-- Ponta fora d'água (10%) -->
+                                    <polygon points="72,34 90,14 112,34" fill="#ffffff"/>
+                                    <!-- Parte submersa gigante (90%) -->
+                                    <polygon points="72,34 112,34 128,62 104,84 68,80 54,55" fill="#bae6fd" fill-opacity="0.85"/>
+                                    <!-- Linha da água -->
+                                    <line x1="20" y1="34" x2="160" y2="34" stroke="#e0f2fe" stroke-width="2.5" stroke-dasharray="5,3"/>
+                                    <text x="136" y="28" fill="#fff" font-size="10" font-weight="bold">10%</text>
+                                    <text x="136" y="64" fill="#e0f2fe" font-size="10" font-weight="bold">90%</text>
+                                </svg>
+                                <span class="tag-tema">Densidade</span>
+                            </div>
+                            <div class="cartao-texto">
+                                <h3>Desafio 03</h3>
+                                <p>Por que cerca de 90% de um iceberg fica escondido embaixo d'água e apenas 10% aparece na superfície?</p>
+                                <span class="dica">Passe o mouse ➔</span>
+                            </div>
+                        </div>
+                        <div class="cartao-verso">
+                            <div class="cartao-texto">
+                                <h3>Questão de Proporção!</h3>
+                                <p>A densidade do gelo (~0,92 g/cm³) é cerca de <strong>90% da densidade da água do mar</strong> (~1,025 g/cm³). Assim, ele precisa submergir 90% do volume para deslocar água suficiente para equilibrar seu peso.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Cartão 4: Balão de Ar Quente -->
+                <article class="cartao">
+                    <div class="cartao-interno">
+                        <div class="cartao-frente">
+                            <div class="cartao-topo-visual visual-balao">
+                                <svg viewBox="0 0 180 95" class="svg-card">
+                                    <!-- Envelope do Balão -->
+                                    <path d="M90 12 C 62 12, 56 42, 78 62 L 102 62 C 124 42, 118 12, 90 12 Z" fill="#fb7185"/>
+                                    <path d="M90 12 C 76 12, 74 42, 84 62 L 96 62 C 106 42, 104 12, 90 12 Z" fill="#fde047"/>
+                                    <!-- Cordas e Cesto -->
+                                    <line x1="82" y1="62" x2="84" y2="72" stroke="#e2e8f0" stroke-width="1.5"/>
+                                    <line x1="98" y1="62" x2="96" y2="72" stroke="#e2e8f0" stroke-width="1.5"/>
+                                    <rect x="81" y="72" width="18" height="11" rx="2" fill="#d97706"/>
+                                    <!-- Setas de empuxo do ar -->
+                                    <line x1="44" y1="62" x2="44" y2="32" stroke="#86efac" stroke-width="2.5"/>
+                                    <polygon points="44,26 40,33 48,33" fill="#86efac"/>
+                                </svg>
+                                <span class="tag-tema">Gases também são fluidos</span>
+                            </div>
+                            <div class="cartao-texto">
+                                <h3>Desafio 04</h3>
+                                <p>O Princípio de Arquimedes funciona apenas em líquidos ou também acontece no ar atmosférico?</p>
+                                <span class="dica">Passe o mouse ➔</span>
+                            </div>
+                        </div>
+                        <div class="cartao-verso">
+                            <div class="cartao-texto">
+                                <h3>Vale para Gases!</h3>
+                                <p>Líquidos e gases são <strong>fluidos</strong>. Um balão de gás hélio ou de ar quente sobe porque é menos denso que o ar frio ao redor, recebendo um empuxo atmosférico maior que seu peso!</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Seção 4: A História da Coroa -->
+        <section id="aplicacoes" class="secao-bloco">
+            <div class="box-historia">
+                <div class="historia-conteudo">
+                    <div class="historia-badge">Curiosidade Histórica • "Eureka!"</div>
+                    <h3>O Problema da Coroa do Rei Hierão II</h3>
+                    <p>O rei de Siracusa desconfiava que o ourives havia misturado prata na fabricação de sua coroa de ouro puro, mas proibiu que a peça fosse derretida para teste.</p>
+                    <p>Arquimedes percebeu ao entrar em uma banheira cheia que o volume de água transbordado era igual ao volume do seu corpo submerso. Como o ouro é mais denso que a prata, uma coroa adulterada teria um <strong>volume maior</strong> para o mesmo peso — deslocando mais água e sofrendo um <strong>empuxo maior</strong> ao ser pesada submersa. Assim, a fraude foi descoberta sem danificar a coroa!</p>
+                </div>
+
+                <!-- Ilustração da Coroa Deslocando Água -->
+                <div class="historia-ilustracao">
+                    <svg viewBox="0 0 220 190" class="svg-coroa" role="img" aria-label="Ilustração de uma coroa dourada mergulhada em um recipiente deslocando água">
+                        <!-- Recipiente de vidro -->
+                        <rect x="45" y="45" width="115" height="125" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                        <!-- Água dentro do recipiente -->
+                        <rect x="48" y="75" width="109" height="92" rx="6" fill="#38bdf8" fill-opacity="0.55"/>
+                        <!-- Bico ladrão transbordando água -->
+                        <path d="M160 76 L178 76 Q 186 76, 186 92 L186 145" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Copo coletor -->
+                        <rect x="170" y="135" width="32" height="35" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+                        <rect x="172" y="148" width="28" height="20" rx="2" fill="#0284c7" fill-opacity="0.6"/>
+                        <!-- Coroa de Ouro Submersa -->
+                        <polygon points="74,132 70,104 88,116 102,98 116,116 134,104 130,132" fill="#facc15" stroke="#ca8a04" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="70" cy="101" r="3" fill="#ef4444"/>
+                        <circle cx="102" cy="95" r="3" fill="#ef4444"/>
+                        <circle cx="134" cy="101" r="3" fill="#ef4444"/>
+                        <!-- Legenda -->
+                        <text x="102" y="155" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="bold">V_deslocado = V_coroa</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="rodape">
-        <p>Projeto desenvolvido por <strong>Miguel Rossler</strong> &copy; 2026</p>
+        <p>Projeto de Física desenvolvido por <strong>Miguel Rossler</strong> &copy; 2026 — Confere Aí</p>
     </footer>
 </body>
 </html>

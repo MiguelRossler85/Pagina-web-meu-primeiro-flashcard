@@ -5,84 +5,377 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f0f4f8;
-    color: #333;
+    background-color: #eef4fa;
+    color: #243447;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    line-height: 1.6;
 }
 
 /* Cabeçalho */
 .cabecalho {
-    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    background: linear-gradient(135deg, #0f294a, #1e4d8c);
     color: #fff;
-    padding: 20px 40px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 18px 40px;
+    box-shadow: 0 4px 12px rgba(15, 41, 74, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .container-header {
-    max-width: 1100px;
+    max-width: 1150px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .cabecalho h1 {
-    font-size: 1.8rem;
-    letter-spacing: 1px;
+    font-size: 1.7rem;
+    letter-spacing: 0.5px;
+}
+
+.badge-fisica {
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.cabecalho nav {
+    display: flex;
+    gap: 22px;
 }
 
 .cabecalho nav a {
-    color: #fff;
+    color: #e6f0ff;
     text-decoration: none;
-    margin-left: 20px;
     font-weight: 500;
-    transition: opacity 0.3s;
+    font-size: 0.95rem;
+    transition: color 0.25s, transform 0.25s;
 }
 
 .cabecalho nav a:hover {
-    opacity: 0.7;
+    color: #ffd166;
 }
 
-/* Conteúdo Principal */
+/* Banner Principal (Hero) com Ilustração */
+.hero {
+    background: radial-gradient(circle at 80% 30%, #2b74d1 0%, #163b6d 60%, #0d2547 100%);
+    color: #fff;
+    padding: 55px 25px;
+    border-bottom: 5px solid #ffd166;
+    overflow: hidden;
+}
+
+.hero-grid {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.hero-conteudo {
+    text-align: left;
+}
+
+.hero-tag {
+    display: inline-block;
+    background-color: rgba(255, 209, 102, 0.2);
+    color: #ffd166;
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+}
+
+.hero h2 {
+    font-size: 2.45rem;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    font-size: 1.08rem;
+    color: #dce9fa;
+    margin-bottom: 28px;
+}
+
+.btn-principal {
+    display: inline-block;
+    background-color: #ffd166;
+    color: #0f294a;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 13px 26px;
+    border-radius: 30px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s, background-color 0.25s;
+}
+
+.btn-principal:hover {
+    background-color: #ffe08a;
+    transform: translateY(-2px);
+}
+
+.hero-ilustracao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.svg-hero {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
+}
+
+/* Animação suave do submarino e das bolhas */
+.submarino-flutuante {
+    animation: flutuarSub 3.5s ease-in-out infinite;
+}
+
+@keyframes flutuarSub {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+.bolha {
+    animation: subirBolha 3s ease-in-out infinite;
+}
+
+.b2 { animation-delay: 1s; }
+.b3 { animation-delay: 1.8s; }
+
+@keyframes subirBolha {
+    0%, 100% { transform: translateY(0); opacity: 0.85; }
+    50% { transform: translateY(-10px); opacity: 0.35; }
+}
+
+/* Conteúdo Principal e Seções */
 .conteudo-principal {
     flex: 1;
+    max-width: 1150px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 50px 20px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
+    gap: 65px;
+}
+
+.secao-bloco {
+    scroll-margin-top: 95px;
 }
 
 .secao-intro {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 32px;
 }
 
 .secao-intro h2 {
-    font-size: 2rem;
-    color: #1e3c72;
+    font-size: 1.95rem;
+    color: #133563;
     margin-bottom: 8px;
 }
 
 .secao-intro p {
-    color: #666;
+    color: #5b6d82;
     font-size: 1.05rem;
 }
 
-/* Estrutura do Cartão e Efeito 3D (Flip Card) */
-.container-cartoes {
+/* Seção 1: Conceito e Comparação de Forças */
+.card-conceito {
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(19, 53, 99, 0.08);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.conceito-texto blockquote {
+    background-color: #f0f6fc;
+    border-left: 5px solid #2463b8;
+    padding: 20px;
+    border-radius: 0 12px 12px 0;
+    font-size: 1.03rem;
+    color: #133563;
+    margin-bottom: 16px;
+}
+
+.conceito-texto p {
+    color: #4a5b6e;
+    font-size: 0.96rem;
+    margin-bottom: 18px;
+}
+
+.diagrama-casos {
+    background-color: #f8fbff;
+    border: 1px solid #dce7f3;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.svg-casos {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.conceito-comparacao h3 {
+    color: #133563;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+}
+
+.lista-forcas {
+    list-style: none;
     display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.lista-forcas li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background-color: #f8fbff;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #e1ecf7;
+}
+
+.indicador {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    perspective: 1000px; /* Cria a profundidade 3D */
+    font-size: 0.9rem;
+    font-weight: bold;
+    flex-shrink: 0;
+    color: #fff;
+}
+
+.indicador.flutua { background-color: #16a34a; }
+.indicador.equilibrio { background-color: #2463b8; }
+.indicador.afunda { background-color: #dc2626; }
+
+.lista-forcas strong {
+    color: #133563;
+    display: block;
+    font-size: 0.96rem;
+}
+
+.lista-forcas p {
+    color: #5b6d82;
+    font-size: 0.88rem;
+}
+
+/* Seção 2: Fórmula */
+.painel-formula {
+    background: linear-gradient(135deg, #133563, #1e4d8c);
+    border-radius: 20px;
+    padding: 40px 30px;
+    color: #fff;
+    box-shadow: 0 12px 28px rgba(19, 53, 99, 0.18);
+}
+
+.equacao-box {
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    max-width: 420px;
+    margin: 0 auto 32px auto;
+    padding: 22px;
+    border-radius: 16px;
+}
+
+.equacao {
+    display: block;
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #ffd166;
+    letter-spacing: 1px;
+}
+
+.unidade-si {
+    font-size: 0.88rem;
+    color: #d6e6fa;
+}
+
+.variaveis-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.variavel-card {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.variavel-card strong {
+    display: inline-block;
+    font-size: 1.5rem;
+    color: #ffd166;
+    margin-bottom: 4px;
+}
+
+.variavel-card span {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.variavel-card p {
+    font-size: 0.86rem;
+    color: #dbe8f8;
+    line-height: 1.45;
+}
+
+/* Seção 3: Estrutura dos Cartões 3D (Flip Cards) */
+.container-cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    perspective: 1200px;
 }
 
 .cartao {
-    width: 320px;
-    height: 420px;
+    height: 375px;
     cursor: pointer;
 }
 
@@ -91,94 +384,215 @@ body {
     width: 100%;
     height: 100%;
     text-align: center;
-    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
     transform-style: preserve-3d;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(19, 53, 99, 0.12);
+    border-radius: 18px;
 }
 
-/* Faz o cartão virar ao passar o mouse */
 .cartao:hover .cartao-interno {
     transform: rotateY(180deg);
 }
 
-/* Estilização comum para a frente e o verso */
 .cartao-frente, .cartao-verso {
     position: absolute;
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    border-radius: 16px;
+    border-radius: 18px;
     overflow: hidden;
-    background-color: #ffffff;
     display: flex;
     flex-direction: column;
 }
 
-/* Verso do Cartão invertido para o giro 3D */
+.cartao-frente {
+    background-color: #ffffff;
+    border: 1px solid #dce7f3;
+}
+
 .cartao-verso {
     transform: rotateY(180deg);
-    background-color: #1e3c72;
+    background: linear-gradient(145deg, #133563, #2463b8);
+    color: #fff;
+    padding: 25px;
+    justify-content: center;
+}
+
+.cartao-topo-visual {
+    height: 155px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 8px;
     color: #fff;
 }
 
-/* Imagens do Cartão */
-.cartao-imagem {
-    width: 100%;
-    height: 240px;
-    object-fit: cover;
+.svg-card {
+    width: 170px;
+    height: 92px;
 }
 
-/* Textos dentro do Cartão */
+.visual-navio { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+.visual-submarino { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+.visual-iceberg { background: linear-gradient(135deg, #0369a1, #38bdf8); }
+.visual-balao { background: linear-gradient(135deg, #4338ca, #6366f1); }
+
+.tag-tema {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    background-color: rgba(0, 0, 0, 0.22);
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+
 .cartao-texto {
     padding: 20px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     flex: 1;
 }
 
+.cartao-verso .cartao-texto {
+    justify-content: center;
+}
+
 .cartao-frente .cartao-texto h3 {
-    color: #2a5298;
-    font-size: 1.2rem;
-    margin-bottom: 8px;
+    color: #1e4d8c;
+    font-size: 1.15rem;
+    margin-bottom: 6px;
 }
 
 .cartao-frente .cartao-texto p {
-    color: #444;
-    font-size: 0.95rem;
-    margin-bottom: 12px;
+    color: #3b4c5e;
+    font-size: 0.93rem;
+    line-height: 1.45;
 }
 
 .dica {
-    font-size: 0.8rem;
-    color: #888;
-    font-weight: bold;
+    font-size: 0.78rem;
+    color: #2463b8;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    margin-top: 10px;
 }
 
 .cartao-verso .cartao-texto h3 {
-    color: #ffcc00;
-    font-size: 1.3rem;
-    margin-bottom: 10px;
+    color: #ffd166;
+    font-size: 1.35rem;
+    margin-bottom: 12px;
 }
 
 .cartao-verso .cartao-texto p {
-    color: #f0f4f8;
-    font-size: 0.95rem;
-    line-height: 1.4;
+    color: #f0f6fc;
+    font-size: 0.96rem;
+    line-height: 1.5;
+}
+
+/* Seção 4: Curiosidade Histórica */
+.box-historia {
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 35px 40px;
+    border-left: 6px solid #ffd166;
+    box-shadow: 0 10px 25px rgba(19, 53, 99, 0.08);
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.historia-badge {
+    display: inline-block;
+    background-color: #fff6db;
+    color: #9a6700;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.box-historia h3 {
+    color: #133563;
+    font-size: 1.45rem;
+    margin-bottom: 12px;
+}
+
+.box-historia p {
+    color: #4a5b6e;
+    margin-bottom: 12px;
+    font-size: 0.98rem;
+}
+
+.box-historia p:last-child {
+    margin-bottom: 0;
+}
+
+.historia-ilustracao {
+    display: flex;
+    justify-content: center;
+}
+
+.svg-coroa {
+    width: 100%;
+    max-width: 215px;
+    height: auto;
 }
 
 /* Rodapé */
 .rodape {
-    background-color: #111;
-    color: #aaa;
+    background-color: #0f294a;
+    color: #b8cce4;
     text-align: center;
-    padding: 20px;
-    font-size: 0.9rem;
+    padding: 24px 20px;
+    font-size: 0.92rem;
+    margin-top: 20px;
 }
 
 .rodape strong {
-    color: #fff;
+    color: #ffd166;
+}
+
+/* Responsividade para Tablets e Celulares */
+@media (max-width: 900px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-conteudo {
+        text-align: center;
+    }
+
+    .card-conceito, .box-historia {
+        grid-template-columns: 1fr;
+    }
+
+    .variaveis-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cabecalho {
+        padding: 15px 20px;
+    }
+
+    .hero h2 {
+        font-size: 1.85rem;
+    }
+
+    .variaveis-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-conceito, .box-historia {
+        padding: 24px;
+    }
 }
